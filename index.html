@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Midnight Library — 당신이 열지 못한 삶들</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Noto+Serif+KR:wght@300;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <style>
+        /* --- 1. 디자인 시스템 & 기본 세팅 --- */
+        :root {
+            --bg-dark: #070514;          /* 깊은 우주빛 밤하늘 */
+            --text-creme: #FDF5E6;       /* 오래된 종이 질감의 크림색 */
+            --purple-glow: #A46DFE;     /* 몽환적인 보라빛 */
+            --blue-glow: #74A0FB;       /* 신비로운 푸른빛 */
+            --sky-glow: #64C1F4;        /* 흐릿한 빛 한 줄기 하늘색 */
+            --book-green: #0A3A2F;      /* 고풍스러운 딥 그린 책 색상 */
+            --book-green-hover: #125B4A;/* 호버 시 조금 더 밝아지는 초록 */
+            --accent-gold: #D4AF37;     /* 균열과 하이라이트 골드 */
+        }
+
+        * {
+            margin: 0; padding: 0; box-sizing: border-box;
+            scroll-behavior: smooth; /* 부드러운 스크롤 이동 */
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-creme);
+            font-family: 'Noto Serif KR', serif;
+            overflow-x: hidden;
+            /* 보라색과 푸른색 위주의 몽환적인 배경 그라데이션 */
+            background-image: 
+                radial-gradient(circle at 15% 20%, rgba(164, 109, 254, 0.23) 0%, transparent 50%),
+                radial-gradient(circle at 85% 70%, rgba(116, 160, 251, 0.23) 0%, transparent 50%),
+                radial-gradient(circle at 50% 50%, rgba(100, 193, 244, 0.13) 0%, transparent 60%);
+            background-attachment: fixed;
+            padding-top: 70px; /* 상단 고정 메뉴바 공간 확보 */
+        }
+
+        /* --- [추가] 상단 고정 메뉴바 (5개 메뉴) --- */
+        .top-navbar {
+            position: fixed; top: 0; left: 0; width: 100%; height: 70px;
+            background: rgba(7, 5, 20, 0.75);
+            backdrop-filter: blur(15px); -webkit-backdrop-filter: blur(15px);
+            border-bottom: 1px solid rgba(212, 175, 55, 0.15);
+            display: flex; justify-content: space-between; align-items: center;
+            padding: 0 50px; z-index: 1000;
+        }
+        .nav-logo {
+            font-family: 'Cinzel', serif; font-size: 1.2rem; font-weight: 700;
+            color: var(--accent-gold); text-decoration: none; letter-spacing: 2px;
+        }
+        .nav-menu-list {
+            display: flex; list-style: none; gap: 35px;
+        }
+        .nav-menu-list a {
+            text-decoration: none; color: var(--text-creme); font-size: 0.95rem;
+            font-weight: 300; transition: all 0.3s; letter-spacing: 1px;
+            position: relative; padding-bottom: 5px;
+        }
+        /* 메뉴 하버 애니메이션 */
+        .nav-menu-list a:hover { color: var(--sky-glow); }
+        .nav-menu-list a::after {
+            content: ''; position: absolute; bottom: 0; left: 50%; width: 0; height: 1px;
+            background: var(--sky-glow); transition: all 0.3s; transform: translateX(-50%);
+        }
+        .nav-menu-list a:hover::after { width: 100%; }
+
+        /* 공통 섹션 구조 */
+        section {
+            width: 100%; min-height: calc(100vh - 70px);
+            display: flex; flex-direction: column;
+            justify-content: center; align-items: center;
+            padding: 100px 20px; position: relative;
+            border-bottom: 1px solid rgba(253, 245, 230, 0.05);
+        }
+
+        .section-title {
+            font-family: 'Cinzel', serif;
+            font-size: 2.5rem; color: var(--text-creme);
+            text-shadow: 0 0 15px rgba(116, 160, 251, 0.6);
+            margin-bottom: 10px; text-align: center;
+        }
+        .section-subtitle {
+            font-size: 1.1rem; color: var(--blue-glow);
+            margin-bottom: 40px; text-align: center; font-weight: 300;
+        }
+
+        /* --- 01. ENTRY (입장) --- */
+        #entry .clock {
+            font-family: 'Cinzel', serif; font-size: 5rem; font-weight: 700;
+            color: var(--text-creme); text-shadow: 0 0 30px var(--purple-glow);
+            margin-bottom: 20px; animation: pulse 2s infinite alternate;
+        }
+        @keyframes pulse {
+            0% { text-shadow: 0 0 15px var(--purple-glow); }
+            100% { text-shadow: 0 0 35px var(--sky-glow), 0 0 10px #fff; }
+        }
+        #entry h1 { font-size: 2rem; font-weight: 500; margin-bottom: 15px; letter-spacing: 2px; text-align: center;}
+        #entry p { font-size: 1.1rem; opacity: 0.8; margin-bottom: 40px; font-weight: 300; }
+        .cta-btn {
+            background: transparent; border: 1px solid var(--blue-glow);
+            color: var(--text-creme); padding: 15px 40px; font-size: 1rem;
+            border-radius: 30px; cursor: pointer; transition: all 0.4s;
+            box-shadow: 0 0 15px rgba(116, 160, 251, 0.3); font-family: 'Cinzel', serif;
+            text-decoration: none; display: inline-block;
+        }
+        .cta-btn:hover {
+            background: var(--blue-glow); color: var(--bg-dark);
+            box-shadow: 0 0 25px var(--purple-glow); transform: translateY(-3px);
+        }
+
+        /* --- [추가] 02. SEARCH ENGINE & BOOKSHELF (검색 기능이 포함된 서재) --- */
+        .search-container {
+            margin-bottom: 40px; width: 100%; max-width: 450px; position: relative;
+        }
+        .search-bar {
+            width: 100%; padding: 12px 45px 12px 20px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(212, 175, 55, 0.4); border-radius: 25px;
+            color: var(--text-creme); font-family: 'Noto Serif KR', serif; font-size: 0.95rem;
+            outline: none; transition: all 0.3s;
+        }
+        .search-bar:focus {
+            border-color: var(--sky-glow); box-shadow: 0 0 15px rgba(100, 193, 244, 0.4);
+            background: rgba(255, 255, 255, 0.08);
+        }
+        .search-container i {
+            position: absolute; right: 20px; top: 50%; transform: translateY(-50%);
+            color: var(--accent-gold); font-size: 1rem;
+        }
+        
+        /* 검색 결과 안내 텍스트 */
+        .search-no-result {
+            display: none; color: #ff6b6b; font-size: 1rem; margin-top: 20px; font-style: italic;
+        }
+
+        .library-shelf {
+            display: flex; gap: 20px; justify-content: center; align-items: flex-end;
+            width: 100%; max-width: 900px; height: 320px;
+            border-bottom: 8px solid rgba(253, 245, 230, 0.2); padding-bottom: 5px;
+            box-shadow: 0 15px 30px rgba(0,0,0,0.5);
+        }
+        .book-object {
+            width: 60px; background: linear-gradient(90deg, var(--book-green), #06241d);
+            border: 1px solid rgba(212, 175, 55, 0.3); border-radius: 3px 3px 0 0;
+            cursor: pointer; transition: all 0.4s ease;
+            display: flex; justify-content: center; align-items: center;
+            text-decoration: none; position: relative;
+        }
+        .b-1 { height: 260px; } .b-2 { height: 280px; } .b-3 { height: 240px; }
+        
+        .book-title-vertical {
+            writing-mode: vertical-rl; transform: rotate(180deg);
+            color: var(--text-creme); font-size: 0.9rem; letter-spacing: 2px;
+            opacity: 0.8; font-weight: 300; transition: all 0.3s;
+        }
+        .book-object:hover {
+            transform: translateY(-20px) scale(1.05);
+            background: var(--book-green-hover);
+            box-shadow: 0 0 25px var(--accent-gold);
+            border-color: var(--accent-gold);
+        }
+        .book-object:hover .book-title-vertical { opacity: 1; color: var(--accent-gold); }
+        
+        /* 검색 필터링으로 책이 숨겨질 때 효과 */
+        .book-object.hidden-book {
+            opacity: 0; transform: translateY(40px) scale(0); width: 0; margin: 0; padding: 0; border: none; pointer-events: none;
+        }
+
+        /* --- 03 & 04. LIVES & CRACK --- */
+        .life-container {
+            max-width: 800px; background: rgba(255, 255, 255, 0.02);
+            border: 1px solid rgba(164, 109, 254, 0.15); border-radius: 16px;
+            padding: 50px; backdrop-filter: blur(10px); margin-top: 20px;
+        }
+        .life-tag {
+            font-family: 'Cinzel', serif; color: var(--accent-gold);
+            font-size: 0.9rem; letter-spacing: 3px; margin-bottom: 15px;
+        }
+        .life-story { font-size: 1.2rem; line-height: 1.8; font-weight: 300; word-break: keep-all; }
+        
+        .crack-box {
+            margin-top: 40px; padding-top: 30px;
+            border-top: 1px dashed rgba(212, 175, 55, 0.3);
+        }
+        .crack-title {
+            color: #ff6b6b; font-size: 1.05rem; letter-spacing: 1px;
+            margin-bottom: 10px; font-weight: 500;
+        }
+        .crack-desc { font-size: 1.05rem; opacity: 0.75; font-style: italic; }
+
+        /* --- 05 & 06. RETURN & MESSAGE --- */
+        .center-quote {
+            text-align: center; max-width: 750px; line-height: 1.8;
+            font-size: 1.5rem; font-weight: 300; word-break: keep-all;
+        }
+        .highlight-gold {
+            color: var(--accent-gold); font-weight: 500;
+            text-shadow: 0 0 10px rgba(212, 175, 55, 0.3);
+        }
+
+        /* --- 07. BOOK INFO --- */
+        .info-card {
+            display: flex; gap: 50px; max-width: 800px; align-items: center;
+            background: rgba(11, 7, 30, 0.6); padding: 40px; border-radius: 12px;
+            border: 1px solid rgba(116, 160, 251, 0.2);
+        }
+        .book-cover-mock {
+            width: 160px; height: 240px; background: var(--book-green);
+            border-radius: 4px; display: flex; justify-content: center; align-items: center;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.5); border-left: 5px solid #05241d;
+        }
+        .info-txt h3 { font-size: 1.6rem; margin-bottom: 10px; color: var(--text-creme); }
+        .info-txt p { font-size: 1rem; opacity: 0.7; margin-bottom: 25px; line-height: 1.6; }
+    </style>
+</head>
+<body>
+
+    <nav class="top-navbar">
+        <a href="#entry" class="nav-logo">Midnight Library</a>
+        <ul class="nav-menu-list">
+            <li><a href="#entry">입장 (Entry)</a></li>
+            <li><a href="#bookshelf">서재 (Bookshelf)</a></li>
+            <li><a href="#lives">다른 삶 (Lives)</a></li>
+            <li><a href="#message">귀환 (Message)</a></li>
+            <li><a href="#book-info">도서 소개 (Info)</a></li>
+        </ul>
+    </nav>
+
+    <section id="entry">
+        <div class="clock">12:00</div>
+        <h1>"당신의 삶은 아직 끝나지 않았다"</h1>
+        <p>어둠이 깊어진 자정, 열리지 못한 방대한 인생의 서고가 눈앞에 나타납니다.</p>
+        <a href="#bookshelf" class="cta-btn">도서관 진입하기</a>
+    </section>
+
+    <section id="bookshelf">
+        <h2 class="section-title">The Infinite Spines</h2>
+        <p class="section-subtitle">찾고 싶은 인생의 단어(예: 록스타, 수영, 빙하)를 검색하거나 초록색 책을 선택하세요.</p>
+        
+        <div class="search-container">
+            <input type="text" id="searchInput" class="search-bar" placeholder="기억을 검색하세요..." onkeyup="filterBooks()">
+            <i class="fa-solid fa-magnifying-glass"></i>
+        </div>
+        <p id="noResultText" class="search-no-result">"그 선택의 기억은 서고에 존재하지 않습니다."</p>
+        
+        <div class="library-shelf">
+            <a href="#life-musician" class="book-object b-1" data-keywords="록스타 음악가 가수 밴드 오빠 무대">
+                <div class="book-title-vertical">록스타의 삶</div>
+            </a>
+            <a href="#life-athlete" class="book-object b-2" data-keywords="수영선수 올림픽 금메달 스포츠 운동 국가대표 아버지">
+                <div class="book-title-vertical">수영선수의 삶</div>
+            </a>
+            <a href="#life-researcher" class="book-object b-3" data-keywords="빙하연구원 남극 과학자 대자연 추위 동료">
+                <div class="book-title-vertical">빙하연구원의 삶</div>
+            </a>
+        </div>
+    </section>
+
+    <div id="lives">
+        <section id="life-musician" style="border-bottom: none;">
+            <h2 class="section-title">The Alternate Lives</h2>
+            <p class="section-subtitle">내가 다른 선택을 했다면 살았을지도 모르는 단편</p>
+            
+            <div class="life-container">
+                <div class="life-tag">LIFE 01 . MUSICIAN</div>
+                <p class="life-story">
+                    "만약 음악을 포기하지 않았다면? 화려한 무대 조명 아래 수만 명의 관중이 내 이름을 연호한다. 나는 성공한 대형 록스타가 되어 부와 명예를 모두 거머쥐었다."
+                </p>
+                <div class="crack-box">
+                    <div class="crack-title"><i class="fa-solid fa-triangle-exclamation"></i> 이 인생의 균열 (Crack)</div>
+                    <p class="crack-desc">"하지만 무대 뒤에 남겨진 것은 지독한 고독과 압박감, 그리고 나와 함께 밴드를 하다 망가져 버린 오빠의 원망 섞인 눈빛뿐이었다."</p>
+                </div>
+            </div>
+            <a href="#bookshelf" class="cta-btn" style="margin-top: 40px; padding: 10px 25px; font-size: 0.9rem;">다시 책장으로</a>
+        </section>
+
+        <section id="life-athlete" style="border-bottom: none;">
+            <div class="life-container">
+                <div class="life-tag">LIFE 02 . ATHLETE</div>
+                <p class="life-story">
+                    "아버지가 원했던 대로 수영을 계속했더라면? 나는 국가대표 선수가 되어 올림픽 포디움 가장 높은 곳에 섰다. 전 세계의 스포트라이트가 나를 비춘다."
+                </p>
+                <div class="crack-box">
+                    <div class="crack-title"><i class="fa-solid fa-triangle-exclamation"></i> 이 인생의 균열 (Crack)</div>
+                    <p class="crack-desc">"금메달을 목에 걸었지만, 그 과정에서 나 자신의 행복은 완전히 말살당했다. 오직 기록만을 요구했던 아버지의 과도한 집착 속에 내 영혼은 껍데기만 남았다."</p>
+                </div>
+            </div>
+            <a href="#bookshelf" class="cta-btn" style="margin-top: 40px; padding: 10px 25px; font-size: 0.9rem;">다시 책장으로</a>
+        </section>
+
+        <section id="life-researcher">
+            <div class="life-container">
+                <div class="life-tag">LIFE 03 . RESEARCHER</div>
+                <p class="life-story">
+                    "남극 과학 기지에서 빙하를 연구하는 학자가 된 삶. 문명과 떨어진 극지방의 거대하고 순수한 대자연 속에서 고요함과 학문적 성취를 만끽한다."
+                </p>
+                <div class="crack-box">
+                    <div class="crack-title"><i class="fa-solid fa-triangle-exclamation"></i> 이 인생의 균열 (Crack)</div>
+                    <p class="crack-desc">"완벽한 평화처럼 보였지만, 혹독한 고립 환경 속에서 예기치 못한 사고로 소중한 동료를 잃어야만 했던 슬픔과 지독한 추위가 나를 옥죄어왔다."</p>
+                </div>
+            </div>
+            <a href="#message" class="cta-btn" style="margin-top: 50px;">모든 삶을 마주한 뒤..</a>
+        </section>
+    </div>
+
+    <section id="message">
+        <h2 class="section-title" style="margin-bottom: 40px;">The Return to Now</h2>
+        <div class="center-quote">
+            <p style="margin-bottom: 30px;">"수많은 평행세계 속 다른 삶을 경험하고 깨달은 단 하나의 진실,"</p>
+            <p class="highlight-gold" style="font-size: 2rem; margin-bottom: 40px;">"후회는 다른 삶에도 있다."</p>
+            <p style="font-size: 1.2rem; opacity: 0.9; font-weight: 300;">
+                모든 가능성을 전부 살아볼 수 없기에, 그리고 그 어떤 완벽해 보이는 삶 속에도 결핍과 후회는 존재하기에— <br>
+                <span class="highlight-gold">그래도 당신은 지금 이 순간을, 지금의 삶을 선택할 수 있습니다.</span>
+            </p>
+        </div>
+        <a href="#book-info" class="cta-btn" style="margin-top: 50px;">현실로 돌아가기</a>
+    </section>
+
+    <section id="book-info">
+        <h2 class="section-title">About the Book</h2>
+        <p class="section-subtitle">소설 《미드나잇 라이브러리》 상세 정보</p>
+        
+        <div class="info-card">
+            <div class="book-cover-mock">
+                <span style="font-family:'Cinzel'; font-size:1.2rem; color:var(--text-creme); text-align:center; padding:10px;">Midnight<br>Library</span>
+            </div>
+            <div class="info-txt">
+                <h3>미드나잇 라이브러리</h3>
+                <p>저자: 매트 헤이그 | 옮긴이: 노진선<br>출판사: 인플루엔셜</p>
+                <p style="font-size: 0.95rem; opacity: 0.8;">"밤 11시 45분, 죽기로 결심한 노라 시드 앞에 나타난 의문의 도서관. 그곳에서 노라는 자신이 후회했던 순간으로 돌아가 수많은 다른 삶들을 직접 살아보게 되는데..."</p>
+                <button class="cta-btn" style="padding: 10px 25px; font-size: 0.9rem;" onclick="window.open('https://search.kyobobook.co.kr/search?keyword=%EB%AF%B8%EB%93%9C%EB%82%98%EC%9D%B4%EB%B2%A4%20%EB%9D%BC%EC%9D%B4%EB%B2%A4%EB%9F%AC%EB%A6%AC')">도서 구매하기 <i class="fa-solid fa-arrow-up-right-from-square" style="font-size: 0.8rem; margin-left: 5px;"></i></button>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        function filterBooks() {
+            const input = document.getElementById('searchInput').value.toLowerCase();
+            const books = document.querySelectorAll('.book-object');
+            const noResultText = document.getElementById('noResultText');
+            let visibleCount = 0;
+
+            books.forEach(book => {
+                // 각 책에 심어진 키워드 데이터 가져오기
+                const keywords = book.getAttribute('data-keywords');
+                const title = book.innerText.toLowerCase();
+
+                // 입력어가 제목이나 키워드에 포함되는지 체크
+                if (title.includes(input) || keywords.includes(input)) {
+                    book.classList.remove('hidden-book');
+                    visibleCount++;
+                } else {
+                    book.classList.add('hidden-book');
+                }
+            });
+
+            // 검색 결과가 하나도 없을 때 에러 메시지 노출
+            if (visibleCount === 0 && input !== "") {
+                noResultText.style.display = 'block';
+            } else {
+                noResultText.style.display = 'none';
+            }
+        }
+    </script>
+</body>
+</html>
